@@ -67,7 +67,7 @@ function Screen({ k }: { k: string }) {
             {[1, 2, 3, 4, 5].map((n) => (
               <span
                 key={n}
-                className={`grid h-9 w-9 place-items-center rounded-full text-xs ${
+                className={`grid h-9 w-9 shrink-0 place-items-center rounded-full text-xs ${
                   n <= 3 ? "bg-taupe-light text-noir" : "border border-white/40 text-white/60"
                 }`}
               >
@@ -109,11 +109,30 @@ export default function GuestFeatures() {
   const current = features.find((f) => f.key === active)!;
 
   return (
-    <div className="grid md:grid-cols-[0.9fr_1.1fr]">
-      <div className="bg-fog px-6 py-16 sm:px-12 md:py-24">
+    <div className="grid grid-cols-1 md:grid-cols-[0.9fr_1.1fr]">
+      <div className="min-w-0 bg-fog px-6 pb-8 pt-16 sm:px-12 md:py-24">
         <p className="eyebrow text-taupe">For your guests</p>
         <h2 className="mt-4 text-4xl leading-tight sm:text-5xl">What a scan opens</h2>
-        <ul className="mt-10 border-l border-noir/70" role="tablist" aria-label="Guest features">
+        <div className="-mx-6 mt-8 flex gap-2 overflow-x-auto px-6 pb-1 md:hidden" role="tablist" aria-label="Guest features">
+          {features.map((f) => {
+            const on = f.key === active;
+            return (
+              <button
+                key={f.key}
+                type="button"
+                role="tab"
+                aria-selected={on}
+                onClick={() => setActive(f.key)}
+                className={`eyebrow shrink-0 border px-4 py-2.5 text-[11px] transition-colors ${
+                  on ? "border-noir bg-noir text-linen" : "border-noir/25 text-noir"
+                }`}
+              >
+                {f.label}
+              </button>
+            );
+          })}
+        </div>
+        <ul className="mt-10 hidden border-l border-noir/70 md:block" role="tablist" aria-label="Guest features">
           {features.map((f) => {
             const on = f.key === active;
             return (
@@ -138,12 +157,12 @@ export default function GuestFeatures() {
             );
           })}
         </ul>
-        <p className="mt-8 max-w-sm text-[15px] leading-relaxed text-umber" aria-live="polite">
+        <p className="mt-6 max-w-sm text-[15px] leading-relaxed text-umber md:mt-8" aria-live="polite">
           {current.line}
         </p>
       </div>
-      <div className="flex items-center justify-center bg-noir px-6 py-16 md:py-24">
-        <div className="w-[270px] rounded-[38px] border border-white/15 bg-noir-soft p-2.5 shadow-[0_40px_80px_-30px_rgba(0,0,0,0.8)]">
+      <div className="flex items-center justify-center bg-gradient-to-b from-fog from-[18%] to-noir to-[18%] px-6 pb-14 md:bg-none md:bg-noir md:py-24">
+        <div className="w-[262px] rounded-[38px] border border-white/15 bg-noir-soft p-2.5 shadow-[0_40px_80px_-30px_rgba(0,0,0,0.8)]">
           <div className="min-h-[470px] rounded-[30px] bg-noir px-6 pb-8 pt-10 text-white">
             <p className="eyebrow text-center text-[10px] text-white/50">Table 7</p>
             <p className="serif mt-1 text-center text-[26px] tracking-[0.18em]">BLUE OLIVE</p>
