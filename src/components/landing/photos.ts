@@ -7,5 +7,5 @@ export const photos = {
   table: { src: u("photo-1574966739987-65e38db0f7ce"), alt: "Wine glasses set on a dining table" },
   guests: { src: u("photo-1528605248644-14dd04022da1"), alt: "Friends talking and eating around a table" },
   room: { src: u("photo-1775340965436-55ddbea71d8f"), alt: "A softly lit restaurant with tables set for dinner" },
-  phones: { src: u("photo-1706759755782-62bc9a0b32e1"), alt: "Two people at a table using their phones" },
+  longTable: { src: u("photo-1562050344-f7ad946cee35"), alt: "A long dining table set with white plates, candles and glass bottles" },
 };

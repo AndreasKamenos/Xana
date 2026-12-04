@@ -4,7 +4,8 @@ import { useState } from "react";
 import type { QuizQuestion } from "./data";
 
 const field =
-  "w-full rounded-xl border border-line bg-white px-4 py-3 text-base focus:border-ink focus:outline-none";
+  "w-full border-0 border-b border-noir/30 bg-transparent px-0 py-2.5 text-base focus:border-noir focus:outline-none focus:ring-0";
+const label = "eyebrow block text-[10px] text-umber";
 
 export default function JoinFlow({
   questions,
@@ -44,24 +45,26 @@ export default function JoinFlow({
   }
 
   return (
-    <div className="mt-4 rounded-2xl bg-white p-5">
-      <div className="flex items-center justify-between text-sm text-mute">
-        <span>{onQuiz ? `Question ${step + 1} of ${questions.length}` : "Last step"}</span>
-        <button type="button" onClick={onCancel} className="font-semibold text-ink underline underline-offset-2">
+    <div className="mt-8 bg-linen px-5 py-7">
+      <div className="flex items-center justify-between">
+        <span className="eyebrow text-[10px] text-taupe">
+          {onQuiz ? `Question ${step + 1} of ${questions.length}` : "Last step"}
+        </span>
+        <button type="button" onClick={onCancel} className="text-sm text-umber underline underline-offset-4">
           Not now
         </button>
       </div>
-      <div className="mt-2 h-1.5 rounded-full bg-paper">
+      <div className="mt-3 h-px bg-hair">
         <div
-          className="h-1.5 rounded-full bg-coral transition-all"
+          className="h-px bg-noir transition-all duration-500"
           style={{ width: `${((onQuiz ? step : questions.length) / (questions.length + 1)) * 100}%` }}
         />
       </div>
 
       {onQuiz ? (
-        <div className="mt-4">
-          <p className="text-lg font-bold">{q.q}</p>
-          <div className="mt-3 space-y-2">
+        <div key={step} className="rise mt-6">
+          <p className="serif text-[26px] leading-tight">{q.q}</p>
+          <div className="mt-5 space-y-2">
             {q.options.map((o, i) => {
               const chosen = picked === i;
               return (
@@ -70,20 +73,20 @@ export default function JoinFlow({
                   type="button"
                   disabled={picked !== null}
                   onClick={() => setPicked(i)}
-                  className={`relative w-full overflow-hidden rounded-xl border px-4 py-3 text-left font-medium ${
-                    chosen ? "border-coral" : "border-line"
+                  className={`relative w-full overflow-hidden border px-4 py-3.5 text-left ${
+                    chosen ? "border-noir" : "border-hair"
                   }`}
                 >
                   {picked !== null && (
                     <span
                       aria-hidden="true"
-                      className={`absolute inset-y-0 left-0 ${chosen ? "bg-coral-tint" : "bg-paper"}`}
+                      className={`absolute inset-y-0 left-0 transition-all duration-700 ${chosen ? "bg-taupe-light/45" : "bg-stone/70"}`}
                       style={{ width: `${o.pct}%` }}
                     />
                   )}
                   <span className="relative flex justify-between gap-3">
                     <span>{o.label}</span>
-                    {picked !== null && <span className="font-semibold">{o.pct}%</span>}
+                    {picked !== null && <span className="text-sm font-medium">{o.pct}%</span>}
                   </span>
                 </button>
               );
@@ -91,51 +94,51 @@ export default function JoinFlow({
           </div>
           {picked !== null && (
             <>
-              <p className="mt-3 text-sm text-mute">That&apos;s how other guests answered.</p>
-              <button type="button" onClick={next} className="mt-3 w-full rounded-full bg-ink py-3 font-semibold text-paper">
+              <p className="mt-4 text-center text-sm text-umber">How other guests answered</p>
+              <button type="button" onClick={next} className="eyebrow mt-4 w-full bg-noir py-4 text-[11px] text-linen">
                 Next
               </button>
             </>
           )}
         </div>
       ) : (
-        <form onSubmit={submit} className="mt-4 space-y-3">
-          <p className="text-lg font-bold">Where should we keep your stamp card?</p>
-          <div className="grid grid-cols-2 gap-3">
+        <form onSubmit={submit} className="rise mt-6 space-y-5">
+          <p className="serif text-[26px] leading-tight">Where should we keep your stamp card?</p>
+          <div className="grid grid-cols-2 gap-5">
             <div>
-              <label htmlFor="first" className="mb-1 block text-sm font-medium">
+              <label htmlFor="first" className={label}>
                 First name
               </label>
               <input id="first" name="first" autoComplete="given-name" className={field} />
             </div>
             <div>
-              <label htmlFor="bday" className="mb-1 block text-sm font-medium">
-                Birthday <span className="text-mute">(optional)</span>
+              <label htmlFor="bday" className={label}>
+                Birthday
               </label>
               <input id="bday" name="bday" type="date" className={field} />
             </div>
           </div>
           <div>
-            <label htmlFor="email-join" className="mb-1 block text-sm font-medium">
+            <label htmlFor="email-join" className={label}>
               Email
             </label>
             <input id="email-join" name="email" type="email" autoComplete="email" className={field} />
           </div>
-          <label className="flex gap-3 text-sm">
-            <input type="checkbox" name="store" className="mt-0.5 h-5 w-5 shrink-0 accent-coral" />
-            <span>Keep my details so I can collect stamps at Blue Olive Taverna.</span>
+          <label className="flex gap-3 text-sm text-umber">
+            <input type="checkbox" name="store" className="mt-0.5 h-5 w-5 shrink-0 accent-noir" />
+            <span>Keep my details so I can collect stamps at Blue Olive.</span>
           </label>
-          <label className="flex gap-3 text-sm">
-            <input type="checkbox" name="marketing" className="mt-0.5 h-5 w-5 shrink-0 accent-coral" />
-            <span>Send me a birthday treat and news now and then. (Optional, unsubscribe any time.)</span>
+          <label className="flex gap-3 text-sm text-umber">
+            <input type="checkbox" name="marketing" className="mt-0.5 h-5 w-5 shrink-0 accent-noir" />
+            <span>Send me a birthday treat and the occasional news. Optional; unsubscribe any time.</span>
           </label>
           {error && (
-            <p role="alert" className="text-sm font-medium text-coral">
+            <p role="alert" className="text-sm text-[#9b2c1c]">
               {error}
             </p>
           )}
-          <button type="submit" className="w-full rounded-full bg-coral py-3.5 font-semibold text-white hover:bg-ink">
-            Get my first stamp
+          <button type="submit" className="eyebrow w-full bg-noir py-4 text-[11px] text-linen hover:bg-taupe">
+            Collect my first stamp
           </button>
         </form>
       )}

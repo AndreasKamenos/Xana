@@ -234,7 +234,7 @@ export default function Home() {
       <section className="bg-linen">
         <div className="mx-auto grid max-w-6xl items-center gap-14 px-5 py-24 sm:px-10 md:grid-cols-2 md:py-32">
           <div className="relative h-[420px] overflow-hidden bg-umber md:h-[520px]">
-            <Image src={photos.phones.src} alt={photos.phones.alt} fill sizes="(min-width: 768px) 520px, 100vw" className="object-cover" />
+            <Image src={photos.longTable.src} alt={photos.longTable.alt} fill sizes="(min-width: 768px) 520px, 100vw" className="object-cover" />
           </div>
           <div className="text-center md:text-left">
             <p className="eyebrow text-taupe">Try it yourself</p>
