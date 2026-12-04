@@ -1,130 +1,45 @@
+import Image from "next/image";
 import Link from "next/link";
 import WaitlistForm from "@/components/WaitlistForm";
 import DemoQr from "@/components/DemoQr";
+import GuestFeatures from "@/components/landing/GuestFeatures";
+import RingText from "@/components/landing/RingText";
+import Wordmark from "@/components/landing/Wordmark";
+import { photos } from "@/components/landing/photos";
 
-function Logo({ light = false }: { light?: boolean }) {
-  return (
-    <span className={`inline-flex items-center gap-2 font-display text-2xl font-extrabold tracking-tight ${light ? "text-paper" : "text-ink"}`}>
-      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
-        <circle cx="14" cy="14" r="13" fill="#c9431b" />
-        <path d="M8.5 15.5a5.5 5.5 0 1 0 1.6-5.4" fill="none" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" />
-        <path d="M7.4 7.2v4.3h4.3" fill="none" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-      xana
-    </span>
-  );
-}
-
-function Check() {
-  return (
-    <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" className="mt-0.5 shrink-0">
-      <circle cx="10" cy="10" r="10" fill="#dcefe8" />
-      <path d="M6 10.4l2.6 2.6L14 7.6" fill="none" stroke="#1f6f5c" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
-function PhonePreview() {
-  return (
-    <div className="mx-auto w-[290px] rounded-[44px] border-[10px] border-ink bg-ink shadow-[0_30px_60px_-20px_rgba(20,32,27,0.45)]">
-      <div className="overflow-hidden rounded-[34px] bg-paper">
-        <div className="bg-ink px-5 pb-5 pt-8 text-paper">
-          <p className="text-xs uppercase tracking-[0.18em] text-paper/70">Table 7</p>
-          <p className="mt-1 font-display text-2xl font-bold">Blue Olive Taverna</p>
-          <p className="text-sm text-paper/75">Welcome! Everything you need is here.</p>
-        </div>
-        <div className="grid grid-cols-2 gap-2.5 p-4">
-          {[
-            ["Menu", "Food & drinks"],
-            ["Wi-Fi", "Tap to copy"],
-            ["Pay", "Card or Revolut"],
-            ["Feedback", "Tell us privately"],
-          ].map(([t, s]) => (
-            <div key={t} className="rounded-2xl border border-line bg-white p-3">
-              <p className="font-semibold">{t}</p>
-              <p className="text-xs text-mute">{s}</p>
-            </div>
-          ))}
-        </div>
-        <div className="mx-4 mb-4 rounded-2xl bg-coral-tint p-4">
-          <p className="text-sm font-semibold">Your stamp card</p>
-          <div className="mt-2 flex gap-2">
-            {[1, 2, 3, 4, 5].map((n) => (
-              <span
-                key={n}
-                className={`grid h-8 w-8 place-items-center rounded-full text-xs font-bold ${
-                  n <= 3 ? "bg-coral text-white" : n === 5 ? "border-2 border-dashed border-coral text-coral" : "border-2 border-coral/40 text-coral/60"
-                }`}
-              >
-                {n}
-              </span>
-            ))}
-          </div>
-          <p className="mt-2 text-xs text-ink-soft">2 more visits to a free dessert</p>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-const steps = [
-  {
-    n: "1",
-    title: "A code on every table",
-    body: "We set up your page and send you printed table cards. It takes one evening, and there's nothing to install.",
-  },
-  {
-    n: "2",
-    title: "Guests scan for what they need",
-    body: "Your menu, the Wi-Fi password, how to pay, a stamp card. No app to download. They join your guest list to collect stamps.",
-  },
-  {
-    n: "3",
-    title: "Xana brings them back",
-    body: "Birthday treats, a “we miss you” note after a while away, and your news, sent for you. Each month you see who came back.",
-  },
-];
-
-const guestFeatures = [
-  ["Menu with photos", "Update prices and dishes yourself, any time. No reprinting."],
-  ["Wi-Fi in one tap", "The password, ready to copy. Staff stop being asked."],
-  ["How to pay", "Card, cash or bank details, ready to copy."],
-  ["Stamp card", "Each visit adds a stamp. The fifth one earns a reward you choose."],
-  ["Private feedback", "Unhappy guests can tell you directly, so you can fix it the same night."],
-  ["Google reviews", "Happy guests are one tap from your review page."],
+const nav = [
+  ["The idea", "#idea"],
+  ["Features", "#features"],
+  ["Pricing", "#pricing"],
+  ["Demo", "/demo"],
 ];
 
 const ownerFeatures = [
-  ["Your guest list", "Names, emails and birthdays of guests who opted in. The list is yours."],
-  ["Birthday treats", "Sent automatically a week before each guest's birthday."],
-  ["“We miss you” emails", "Sent when a regular hasn't been back for a while."],
-  ["Monthly news", "Your specials and events, written and sent for you."],
-  ["Proof every month", "How many guests came back, and what they were worth to you."],
-  ["Fun table quiz", "Optional: a quick quiz that shows how other guests answered."],
+  ["Your guest list", "Names, emails and birthdays of every guest who opts in. The list belongs to you."],
+  ["Birthday treats", "An invitation goes out a week before each guest's birthday, automatically."],
+  ["We miss you", "A warm note, sent when a regular hasn't been back for a while."],
+  ["Monthly news", "Your specials and evenings, written and sent for you."],
+  ["Proof, every month", "How many guests came back, and roughly what they spent."],
+  ["A table quiz", "Optional: a light quiz that shows guests how others answered."],
 ];
 
 const plans = [
   {
     name: "Free",
-    price: "€0",
-    note: "forever",
-    blurb: "Your table page, ready tonight.",
-    items: ["Menu with photos", "Wi-Fi, payment and socials", "Google review link", "Printable table QR codes"],
-    highlight: false,
+    price: "0",
+    note: "Always",
+    items: ["Menu with photos", "Wi-Fi, payment and socials", "Google review link", "Printable table codes"],
   },
   {
     name: "Plus",
-    price: "€29",
-    note: "per month",
-    blurb: "Start building your regulars.",
+    price: "29",
+    note: "Per month",
     items: ["Everything in Free", "Stamp card", "Private feedback", "Your guest list", "Staff redeem screen"],
-    highlight: false,
   },
   {
     name: "Pro",
-    price: "€59",
-    note: "per month",
-    blurb: "We bring them back for you.",
+    price: "59",
+    note: "Per month",
     items: [
       "Everything in Plus",
       "Birthday and “we miss you” emails",
@@ -132,233 +47,260 @@ const plans = [
       "Monthly results report",
       "Table quiz",
     ],
-    highlight: true,
+    featured: true,
   },
 ];
 
 const faqs = [
-  ["Do guests need to download an app?", "No. They scan the code with their phone camera and the page opens straight away."],
-  ["Do I need a new till or card machine?", "No. Xana works next to whatever you use now."],
-  ["What about GDPR?", "Guests choose whether to join your list and whether to get emails, and every email has an unsubscribe link. The guest list belongs to you."],
-  ["Is there a contract?", "No. Pay month to month and cancel any time. The free page stays free."],
-  ["How do the table cards work?", "We design them in your colours with a code for each table. Print them yourself, or we can supply clear table stands."],
+  ["Do guests need an app?", "No. They scan the code with their phone camera and the page opens straight away."],
+  ["Do I need a new till?", "No. Xana sits alongside whatever you use today."],
+  ["What about GDPR?", "Guests choose whether to join and whether to receive emails, and every email can be unsubscribed from. The list is yours."],
+  ["Is there a contract?", "No. Month to month, cancel any time. The free page stays free."],
+  ["Who makes the table cards?", "We design them in your style, one code per table. Print them yourself, or we can supply clear table stands."],
 ];
 
 export default function Home() {
   return (
-    <main>
-      <header className="sticky top-0 z-30 border-b border-line/70 bg-paper/90 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
-          <Link href="/" aria-label="Xana home">
-            <Logo />
-          </Link>
-          <nav className="flex items-center gap-2 sm:gap-4">
-            <Link href="/demo" className="rounded-full px-3 py-2 text-sm font-semibold text-ink hover:bg-white">
-              See the demo
-            </Link>
-            <a href="#join" className="rounded-full bg-ink px-4 py-2 text-sm font-semibold text-paper hover:bg-coral">
-              Get started free
-            </a>
-          </nav>
-        </div>
-      </header>
+    <main className="landing">
+      {/* Hero */}
+      <section className="relative flex min-h-[100svh] flex-col overflow-hidden bg-noir text-linen">
+        <Image
+          src={photos.hero.src}
+          alt=""
+          fill
+          preload
+          sizes="100vw"
+          className="object-cover opacity-70"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-noir/60 via-noir/25 to-noir/80" aria-hidden="true" />
 
-      <section className="mx-auto grid max-w-6xl items-center gap-12 px-4 pb-16 pt-12 sm:px-6 md:grid-cols-[1.15fr_1fr] md:pt-20">
-        <div>
-          <p className="inline-flex rounded-full bg-coral-tint px-3 py-1 text-sm font-semibold text-coral">
-            For restaurants, cafés and bars
-          </p>
-          <h1 className="mt-5 text-5xl font-extrabold leading-[1.02] tracking-tight sm:text-6xl">
-            Turn first visits into <span className="text-coral">regulars.</span>
+        <header className="relative z-10 mx-auto flex w-full max-w-7xl items-center justify-between px-5 py-6 sm:px-10">
+          <Link href="/" aria-label="Xana home">
+            <Wordmark className="text-xl" />
+          </Link>
+          <nav aria-label="Main" className="hidden items-center gap-9 md:flex">
+            {nav.map(([t, h]) => (
+              <Link key={t} href={h} className="eyebrow text-[11px] text-linen/85 hover:text-linen">
+                {t}
+              </Link>
+            ))}
+          </nav>
+          <a href="#join" className="eyebrow border border-linen/50 px-4 py-2.5 text-[11px] hover:bg-linen hover:text-noir">
+            Get started
+          </a>
+        </header>
+
+        <div className="relative z-10 flex flex-1 flex-col items-center justify-center px-5 pb-16 text-center">
+          <p className="eyebrow rise text-taupe-light">For restaurants, cafés &amp; bars</p>
+          <h1 className="rise mt-6 text-[24vw] leading-[0.85] tracking-[0.08em] sm:text-[150px] md:text-[190px]" style={{ animationDelay: "120ms" }}>
+            XANA
           </h1>
-          <p className="mt-6 max-w-xl text-lg text-ink-soft">
-            One code on every table. Guests get your menu, the Wi-Fi and a stamp card. You get their details,
-            private feedback, and automatic emails that bring them back.
+          <p className="rise mt-6 max-w-xl text-lg font-light tracking-wide text-linen/90 sm:text-xl" style={{ animationDelay: "260ms" }}>
+            Turn first visits into regulars.
           </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <a href="#join" className="rounded-full bg-coral px-6 py-3.5 font-semibold text-white hover:bg-ink">
+        </div>
+
+        <div className="relative z-10 bg-noir/95">
+          <div className="mx-auto grid max-w-6xl gap-px sm:grid-cols-[1fr_1fr_1fr_auto]">
+            {["One code on every table", "No app for your guests", "Set up in an evening"].map((t) => (
+              <p key={t} className="eyebrow hidden border-r border-white/10 px-6 py-5 text-center text-[11px] text-linen/70 sm:block">
+                {t}
+              </p>
+            ))}
+            <a href="#join" className="eyebrow bg-taupe px-8 py-5 text-center text-[11px] text-linen hover:bg-taupe-light hover:text-noir">
               Get your free page
             </a>
-            <Link href="/demo" className="rounded-full border border-ink/20 bg-white px-6 py-3.5 font-semibold hover:border-ink">
-              Try it as a guest
-            </Link>
           </div>
-          <p className="mt-5 text-sm text-mute">No app for guests. No new till. Set up in an evening.</p>
-        </div>
-        <PhonePreview />
-      </section>
-
-      <section className="border-y border-line bg-white">
-        <div className="mx-auto flex max-w-6xl flex-col items-start gap-2 px-4 py-6 sm:flex-row sm:items-center sm:gap-6 sm:px-6">
-          <p className="font-display text-3xl font-bold">ξανά</p>
-          <p className="text-ink-soft">
-            <span className="font-semibold text-ink">xaná</span> means <em>again</em> in Greek. That&apos;s the whole idea:
-            the guest who comes once, coming back again.
-          </p>
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
-        <h2 className="max-w-2xl text-4xl font-bold tracking-tight">Most guests visit once. Here&apos;s how you bring them back.</h2>
-        <ol className="mt-10 grid gap-5 md:grid-cols-3">
-          {steps.map((s) => (
-            <li key={s.n} className="rounded-3xl border border-line bg-white p-7">
-              <span className="grid h-10 w-10 place-items-center rounded-full bg-ink font-display text-lg font-bold text-paper">{s.n}</span>
-              <h3 className="mt-5 text-xl font-bold">{s.title}</h3>
-              <p className="mt-2 text-ink-soft">{s.body}</p>
-            </li>
-          ))}
-        </ol>
+      {/* The idea */}
+      <section id="idea" className="scroll-mt-4 bg-stone">
+        <div className="mx-auto grid max-w-6xl items-center gap-14 px-5 py-24 sm:px-10 md:grid-cols-2 md:py-32">
+          <div className="max-w-md">
+            <h2 className="text-5xl sm:text-6xl">The idea</h2>
+            <div className="mt-6 h-px w-14 bg-noir/60" />
+            <p className="mt-8 text-[17px] leading-relaxed text-umber">
+              Most guests visit once and never come back. Not because the evening was bad, but because life moves on.
+            </p>
+            <p className="mt-5 text-[17px] leading-relaxed text-umber">
+              Xana puts one quiet code on every table. Guests scan it for your menu, the Wi-Fi and a stamp card, and join your
+              guest list along the way. Then, with a birthday invitation here and a &ldquo;we miss you&rdquo; there, Xana brings
+              them back.
+            </p>
+            <p className="mt-5 text-[17px] leading-relaxed text-umber">
+              <span className="serif text-2xl text-noir">ξανά</span> means <em>again</em> in Greek.
+            </p>
+          </div>
+          <div className="relative mx-auto h-[460px] w-full max-w-[440px] sm:h-[520px]">
+            <div className="absolute left-0 top-0 h-[58%] w-[56%] overflow-hidden bg-umber">
+              <Image src={photos.toast.src} alt={photos.toast.alt} fill sizes="(min-width: 768px) 250px, 55vw" className="object-cover" />
+            </div>
+            <div className="absolute bottom-0 right-0 h-[64%] w-[58%] overflow-hidden bg-umber">
+              <Image src={photos.guests.src} alt={photos.guests.alt} fill sizes="(min-width: 768px) 260px, 58vw" className="object-cover" />
+            </div>
+            <RingText className="absolute -left-6 bottom-6 h-36 w-36 text-umber sm:-left-10 sm:h-40 sm:w-40" />
+          </div>
+        </div>
       </section>
 
-      <section className="bg-ink py-20 text-paper">
-        <div className="mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 md:grid-cols-2">
-          <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.16em] text-coral-bright">For your guests</p>
-            <h2 className="mt-3 text-3xl font-bold">A reason to scan, every visit</h2>
-            <ul className="mt-8 space-y-5">
-              {guestFeatures.map(([t, b]) => (
-                <li key={t}>
-                  <p className="font-semibold">{t}</p>
-                  <p className="text-paper/75">{b}</p>
+      {/* Guest side */}
+      <section id="features" className="scroll-mt-4">
+        <GuestFeatures />
+      </section>
+
+      {/* Owner side */}
+      <section className="bg-linen">
+        <div className="mx-auto max-w-6xl px-5 py-24 sm:px-10 md:py-32">
+          <div className="grid gap-12 md:grid-cols-[1fr_1.3fr]">
+            <div>
+              <p className="eyebrow text-taupe">For you</p>
+              <h2 className="mt-4 text-5xl leading-tight sm:text-6xl">Regulars, without the work</h2>
+              <div className="relative mt-10 hidden h-[340px] overflow-hidden bg-umber md:block">
+                <Image src={photos.table.src} alt={photos.table.alt} fill sizes="400px" className="object-cover" />
+              </div>
+            </div>
+            <ol className="grid gap-x-10 sm:grid-cols-2">
+              {ownerFeatures.map(([t, b], i) => (
+                <li key={t} className="border-t border-hair py-7">
+                  <p className="serif text-3xl text-taupe">{String(i + 1).padStart(2, "0")}</p>
+                  <h3 className="mt-3 text-2xl">{t}</h3>
+                  <p className="mt-2 leading-relaxed text-umber">{b}</p>
                 </li>
               ))}
-            </ul>
-          </div>
-          <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.16em] text-coral-bright">For you</p>
-            <h2 className="mt-3 text-3xl font-bold">Guests who come back, without the work</h2>
-            <ul className="mt-8 space-y-5">
-              {ownerFeatures.map(([t, b]) => (
-                <li key={t}>
-                  <p className="font-semibold">{t}</p>
-                  <p className="text-paper/75">{b}</p>
-                </li>
-              ))}
-            </ul>
+            </ol>
           </div>
         </div>
       </section>
 
-      <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-20 sm:px-6 md:grid-cols-2">
-        <div>
-          <h2 className="text-4xl font-bold tracking-tight">See what your guests would see</h2>
-          <p className="mt-4 text-lg text-ink-soft">
-            Scan the code with your phone to open our demo restaurant. Check the menu, copy the Wi-Fi, collect a stamp and
-            leave feedback, just like a guest would.
+      {/* Proof */}
+      <section className="relative overflow-hidden bg-noir text-linen">
+        <Image src={photos.room.src} alt="" fill sizes="100vw" className="object-cover opacity-35" />
+        <div className="relative mx-auto max-w-4xl px-5 py-28 text-center sm:px-10 md:py-36">
+          <p className="eyebrow text-taupe-light">Proof, not promises</p>
+          <p className="serif mt-8 text-3xl leading-snug sm:text-[42px] sm:leading-[1.25]">
+            &ldquo;In November, 64 guests joined your list. 19 rewards were used, bringing 47 guests back to your tables.&rdquo;
           </p>
-          <Link href="/demo" className="mt-6 inline-flex rounded-full bg-ink px-6 py-3.5 font-semibold text-paper hover:bg-coral">
-            Open the demo here instead
-          </Link>
-        </div>
-        <div className="mx-auto w-full max-w-sm rounded-3xl border border-line bg-white p-8 text-center shadow-sm">
-          <p className="font-display text-2xl font-bold">Blue Olive Taverna</p>
-          <p className="text-sm text-mute">Demo restaurant · Table 7</p>
-          <div className="mx-auto mt-6 w-fit rounded-2xl border border-line p-4">
-            <DemoQr />
-          </div>
-          <p className="mt-5 font-semibold">Scan for the menu, Wi-Fi and your stamp card</p>
-        </div>
-      </section>
-
-      <section className="bg-white py-20">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <h2 className="max-w-2xl text-4xl font-bold tracking-tight">Proof, not promises</h2>
-          <p className="mt-4 max-w-2xl text-lg text-ink-soft">
-            Every reward a guest uses is tapped by your staff, so on the 1st of each month you get a short email showing
+          <p className="mx-auto mt-8 max-w-xl text-linen/75">
+            Every reward is confirmed by your staff with one tap, so on the 1st of each month you receive a short report of
             exactly what Xana brought back.
           </p>
-          <div className="mt-10 max-w-2xl rounded-3xl border border-line bg-paper p-7">
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-mute">Example monthly report · sample figures</p>
-            <p className="mt-3 text-lg leading-relaxed">
-              In November, <strong>64 guests</strong> joined your list. <strong>19 rewards</strong> were used,
-              bringing <strong>47 guests</strong> back. At your average spend of €30, that&apos;s about{" "}
-              <strong>€1,410</strong>. Your best email was the <strong>birthday treat</strong>.
-            </p>
-          </div>
+          <p className="eyebrow mt-6 text-[10px] text-linen/45">Example report · sample figures</p>
         </div>
       </section>
 
-      <section id="pricing" className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
-        <h2 className="text-4xl font-bold tracking-tight">Start free. Upgrade when it pays.</h2>
-        <p className="mt-4 text-lg text-ink-soft">No contract. No commission on your sales. Prices exclude VAT.</p>
-        <div className="mt-10 grid gap-5 md:grid-cols-3">
-          {plans.map((p) => (
-            <div
-              key={p.name}
-              className={`flex flex-col rounded-3xl p-7 ${p.highlight ? "bg-ink text-paper" : "border border-line bg-white"}`}
-            >
-              <p className="font-display text-xl font-bold">{p.name}</p>
-              <p className={p.highlight ? "text-paper/75" : "text-mute"}>{p.blurb}</p>
-              <p className="mt-6">
-                <span className="font-display text-5xl font-extrabold">{p.price}</span>{" "}
-                <span className={p.highlight ? "text-paper/75" : "text-mute"}>{p.note}</span>
-              </p>
-              <ul className="mt-6 flex-1 space-y-3">
-                {p.items.map((i) => (
-                  <li key={i} className="flex gap-2.5">
-                    <Check />
-                    <span>{i}</span>
-                  </li>
-                ))}
-              </ul>
-              <a
-                href="#join"
-                className={`mt-8 rounded-full px-5 py-3 text-center font-semibold ${
-                  p.highlight ? "bg-coral text-white hover:bg-coral-bright" : "bg-ink text-paper hover:bg-coral"
-                }`}
+      {/* Pricing */}
+      <section id="pricing" className="scroll-mt-4 bg-fog">
+        <div className="mx-auto max-w-6xl px-5 py-24 sm:px-10 md:py-32">
+          <div className="text-center">
+            <h2 className="text-5xl sm:text-6xl">Pricing</h2>
+            <div className="mx-auto mt-6 h-px w-14 bg-noir/60" />
+            <p className="mt-6 text-umber">Start free. Upgrade when it pays. No contract, no commission. Prices exclude VAT.</p>
+          </div>
+          <div className="mt-16 grid gap-6 md:grid-cols-3">
+            {plans.map((p) => (
+              <div
+                key={p.name}
+                className={`flex flex-col px-8 py-10 ${p.featured ? "bg-noir text-linen" : "border border-hair bg-linen"}`}
               >
-                {p.name === "Free" ? "Get your free page" : `Start with ${p.name}`}
-              </a>
-            </div>
-          ))}
+                <p className={`eyebrow ${p.featured ? "text-taupe-light" : "text-taupe"}`}>{p.name}</p>
+                <p className="serif mt-6 text-7xl">
+                  <span className="align-top text-3xl">€</span>
+                  {p.price}
+                </p>
+                <p className={`eyebrow mt-2 text-[10px] ${p.featured ? "text-linen/55" : "text-umber/80"}`}>{p.note}</p>
+                <ul className="mt-8 flex-1 space-y-3">
+                  {p.items.map((i) => (
+                    <li key={i} className={`border-b pb-3 text-[15px] ${p.featured ? "border-white/10 text-linen/85" : "border-hair text-umber"}`}>
+                      {i}
+                    </li>
+                  ))}
+                </ul>
+                <a
+                  href="#join"
+                  className={`eyebrow mt-10 py-4 text-center text-[11px] ${
+                    p.featured ? "bg-taupe-light text-noir hover:bg-linen" : "bg-noir text-linen hover:bg-taupe"
+                  }`}
+                >
+                  {p.name === "Free" ? "Get your free page" : `Choose ${p.name}`}
+                </a>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
-      <section id="join" className="scroll-mt-20 bg-coral-tint py-20">
-        <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 md:grid-cols-[1fr_1.2fr]">
-          <div>
-            <h2 className="text-4xl font-bold tracking-tight">Get your free page</h2>
-            <p className="mt-4 text-lg text-ink-soft">
-              Tell us about your place and we&apos;ll set up your page and table codes with you. Early restaurants get
-              hands-on help from the founders.
+      {/* Demo */}
+      <section className="bg-linen">
+        <div className="mx-auto grid max-w-6xl items-center gap-14 px-5 py-24 sm:px-10 md:grid-cols-2 md:py-32">
+          <div className="relative h-[420px] overflow-hidden bg-umber md:h-[520px]">
+            <Image src={photos.phones.src} alt={photos.phones.alt} fill sizes="(min-width: 768px) 520px, 100vw" className="object-cover" />
+          </div>
+          <div className="text-center md:text-left">
+            <p className="eyebrow text-taupe">Try it yourself</p>
+            <h2 className="mt-4 text-5xl leading-tight sm:text-6xl">Sit at our table</h2>
+            <p className="mt-6 max-w-md text-[17px] leading-relaxed text-umber md:max-w-none">
+              Scan the code to open our demo restaurant, just as a guest would. Browse the menu, copy the Wi-Fi, collect a
+              stamp and leave a note for the manager.
             </p>
-            <ul className="mt-6 space-y-3">
-              {["Set up with you, in your colours", "Table cards designed for you", "Free page, no card needed"].map((t) => (
-                <li key={t} className="flex gap-2.5">
-                  <Check />
-                  <span>{t}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="rounded-3xl bg-white p-6 sm:p-8">
-            <WaitlistForm />
+            <div className="mt-10 flex flex-col items-center gap-8 sm:flex-row md:items-end">
+              <div className="border border-hair bg-white p-4">
+                <DemoQr size={132} />
+              </div>
+              <Link href="/demo" className="eyebrow border-b border-noir pb-1 text-[12px] hover:text-taupe">
+                Or open the demo here
+              </Link>
+            </div>
           </div>
         </div>
       </section>
 
-      <section className="mx-auto max-w-3xl px-4 py-20 sm:px-6">
-        <h2 className="text-4xl font-bold tracking-tight">Questions</h2>
-        <div className="mt-8 divide-y divide-line border-y border-line">
-          {faqs.map(([q, a]) => (
-            <details key={q} className="group py-5">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-semibold">
-                {q}
-                <span className="text-2xl text-coral transition group-open:rotate-45" aria-hidden="true">
-                  +
-                </span>
-              </summary>
-              <p className="mt-3 text-ink-soft">{a}</p>
-            </details>
-          ))}
+      {/* Join */}
+      <section id="join" className="scroll-mt-4 bg-stone">
+        <div className="mx-auto grid max-w-6xl gap-14 px-5 py-24 sm:px-10 md:grid-cols-[0.9fr_1.1fr] md:py-32">
+          <div>
+            <h2 className="text-5xl leading-tight sm:text-6xl">Get your free page</h2>
+            <div className="mt-6 h-px w-14 bg-noir/60" />
+            <p className="mt-8 max-w-md text-[17px] leading-relaxed text-umber">
+              Tell us about your place. We&apos;ll set up your page and table codes with you, in your style. Early restaurants are
+              looked after personally by the founders.
+            </p>
+          </div>
+          <WaitlistForm />
         </div>
       </section>
 
-      <footer className="bg-ink py-12 text-paper">
-        <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-          <Logo light />
-          <p className="text-sm text-paper/70">Made in Cyprus. © 2026 Xana.</p>
+      {/* FAQ */}
+      <section className="bg-linen">
+        <div className="mx-auto max-w-3xl px-5 py-24 sm:px-10">
+          <h2 className="text-center text-5xl">Questions</h2>
+          <div className="mt-12 border-t border-hair">
+            {faqs.map(([q, a]) => (
+              <details key={q} className="group border-b border-hair py-6">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-6">
+                  <span className="serif text-2xl">{q}</span>
+                  <span className="text-2xl font-light text-taupe transition group-open:rotate-45" aria-hidden="true">
+                    +
+                  </span>
+                </summary>
+                <p className="mt-4 leading-relaxed text-umber">{a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <footer className="bg-noir text-linen">
+        <div className="mx-auto flex max-w-6xl flex-col items-center gap-6 px-5 py-14 text-center sm:px-10 md:flex-row md:justify-between md:text-left">
+          <Wordmark className="text-2xl" />
+          <nav aria-label="Footer" className="flex flex-wrap justify-center gap-7">
+            {nav.map(([t, h]) => (
+              <Link key={t} href={h} className="eyebrow text-[10px] text-linen/70 hover:text-linen">
+                {t}
+              </Link>
+            ))}
+          </nav>
+          <p className="text-xs text-linen/50">Made in Cyprus · © 2026 Xana · Photos from Unsplash</p>
         </div>
       </footer>
     </main>

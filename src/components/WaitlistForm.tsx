@@ -5,8 +5,8 @@ import { useState } from "react";
 type Status = "idle" | "sending" | "done" | "error";
 
 const field =
-  "w-full rounded-xl border border-line bg-white px-4 py-3 text-base text-ink placeholder:text-mute/70 focus:border-ink focus:outline-none";
-const label = "mb-1.5 block text-sm font-medium text-ink";
+  "w-full border-0 border-b border-noir/30 bg-transparent px-0 py-2.5 text-base text-noir placeholder:text-noir/40 focus:border-noir focus:outline-none focus:ring-0";
+const label = "eyebrow block text-[11px] text-umber";
 
 export default function WaitlistForm() {
   const [status, setStatus] = useState<Status>("idle");
@@ -37,22 +37,20 @@ export default function WaitlistForm() {
 
   if (status === "done") {
     return (
-      <div className="rounded-2xl bg-sea-tint p-8 text-center">
-        <p className="font-display text-2xl font-bold text-ink">You&apos;re on the list.</p>
-        <p className="mt-2 text-ink-soft">
-          We&apos;ll be in touch within a couple of days to set up your free page.
-        </p>
+      <div className="py-10 text-center">
+        <p className="serif text-4xl">Thank you.</p>
+        <p className="mt-3 text-umber">We&apos;ll be in touch within a couple of days to set up your page with you.</p>
       </div>
     );
   }
 
   return (
-    <form onSubmit={onSubmit} className="grid gap-4 sm:grid-cols-2" noValidate={false}>
+    <form onSubmit={onSubmit} className="grid gap-x-8 gap-y-6 sm:grid-cols-2">
       <div className="sm:col-span-2">
         <label htmlFor="business_name" className={label}>
           Business name
         </label>
-        <input id="business_name" name="business_name" required maxLength={120} className={field} placeholder="e.g. Blue Olive Taverna" />
+        <input id="business_name" name="business_name" required maxLength={120} className={field} />
       </div>
       <div>
         <label htmlFor="contact_name" className={label}>
@@ -68,15 +66,15 @@ export default function WaitlistForm() {
       </div>
       <div>
         <label htmlFor="phone" className={label}>
-          Phone <span className="font-normal text-mute">(optional)</span>
+          Phone <span className="normal-case tracking-normal text-umber/70">(optional)</span>
         </label>
-        <input id="phone" name="phone" type="tel" maxLength={40} autoComplete="tel" className={field} placeholder="+357" />
+        <input id="phone" name="phone" type="tel" maxLength={40} autoComplete="tel" className={field} />
       </div>
       <div>
         <label htmlFor="city" className={label}>
           Town or city
         </label>
-        <input id="city" name="city" maxLength={80} className={field} placeholder="e.g. Paphos" />
+        <input id="city" name="city" maxLength={80} className={field} />
       </div>
       <div>
         <label htmlFor="business_type" className={label}>
@@ -92,7 +90,7 @@ export default function WaitlistForm() {
       </div>
       <div>
         <label htmlFor="tables_count" className={label}>
-          Number of tables <span className="font-normal text-mute">(roughly)</span>
+          Number of tables
         </label>
         <input id="tables_count" name="tables_count" type="number" min={0} max={1000} inputMode="numeric" className={field} />
       </div>
@@ -100,20 +98,20 @@ export default function WaitlistForm() {
         <label htmlFor="website">Website</label>
         <input id="website" name="website" tabIndex={-1} autoComplete="off" />
       </div>
-      <div className="sm:col-span-2">
+      <div className="pt-2 sm:col-span-2">
         <button
           type="submit"
           disabled={status === "sending"}
-          className="w-full rounded-full bg-coral px-6 py-4 text-base font-semibold text-white transition hover:bg-ink disabled:opacity-60"
+          className="eyebrow w-full bg-noir px-6 py-4 text-[12px] text-linen transition-colors hover:bg-taupe disabled:opacity-60"
         >
           {status === "sending" ? "Sending…" : "Get my free page"}
         </button>
         {status === "error" && (
-          <p role="alert" className="mt-3 text-sm font-medium text-coral">
+          <p role="alert" className="mt-3 text-sm text-[#9b2c1c]">
             {message}
           </p>
         )}
-        <p className="mt-3 text-center text-sm text-mute">
+        <p className="mt-4 text-center text-sm text-umber">
           Free to start. No card needed. We only use your details to contact you about Xana.
         </p>
       </div>
