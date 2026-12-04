@@ -1,5 +1,7 @@
 # Xana
 
+Live: https://xana-jade.vercel.app
+
 One QR code on every restaurant table: menu, Wi-Fi, payment details, a stamp card, private feedback, and (soon) automatic emails that bring guests back.
 
 ## Pages
